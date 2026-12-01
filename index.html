@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi rutina</title>
+
+  <!-- Para que se pueda instalar en el móvil como una app -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c0e12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mi rutina">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="icon" href="icono-192.png">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Aquí app.js pinta cada pantalla -->
+  <main id="app"></main>
+
+  <!-- Barra del descanso (aparece al marcar una serie) -->
+  <div id="descanso">
+    <div>
+      <p class="etiqueta-descanso">Descanso</p>
+      <p class="tiempo-descanso">0:00</p>
+    </div>
+    <button data-accion="mas-descanso">+15 s</button>
+    <button data-accion="saltar-descanso">Saltar</button>
+  </div>
+
+  <!-- Mensajes cortos -->
+  <div id="aviso"></div>
+
+  <!-- Menú de abajo -->
+  <nav class="barra-inferior">
+    <a href="#/hoy" data-pestana="hoy">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Hoy</span>
+    </a>
+    <a href="#/rutina" data-pestana="rutina">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 9.5v5M6.5 7v10M17.5 7v10M21 9.5v5M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Rutina</span>
+    </a>
+    <a href="#/historial" data-pestana="historial">
+      <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Historial</span>
+    </a>
+  </nav>
+
+  <!-- El orden importa: primero los datos, luego las animaciones, luego la app -->
+  <script src="ejercicios.js"></script>
+  <script src="animaciones.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
